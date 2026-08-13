@@ -1,6 +1,6 @@
 'use strict';
 var fs = require('fs');
-var port = process.env.PORT || 8081;
+var port = process.env['PORT'] || 8081;
 var options = {
     transports: ['polling', 'websocket'],
     pingInterval: 10000,
@@ -41,7 +41,7 @@ io.on('connection', function (socket) {
 
     socket.on('disconnect', function () {
         clients.splice(clients.indexOf(socket), 1);
-        socket.to(room).emit('message', { text: name + ' has left the chat' });
+        socket.to(room).emit('message', { text: `${name} has left the chat` });
         socket.leave(room);
         io.to(room).emit('users', getClients(room));
     });
@@ -53,7 +53,7 @@ io.on('connection', function (socket) {
     });
 
     socket.join(room);
-    socket.to(room).emit('message', { text: name + ' has joined the chat' });
+    socket.to(room).emit('message', { text: `${name} has joined the chat` });
     io.to(room).emit('users', getClients(room));
 });
 server.listen(port);

@@ -56,11 +56,11 @@ angular
 
         var connect = function () {
             $user.id = this.id;
-            showMessage({ text: '<strong>welcome to the chat!</strong>' });
+            showMessage({ text: '<b>welcome to the chat!</b>' });
         };
 
         var disconnect = function () {
-            showMessage({ text: '<strong class="text-danger">disconnected from server!</strong>' });
+            showMessage({ text: '<b class="text-danger">disconnected from server!</b>' });
         };
 
         var leaveChat = function () {
